@@ -1,0 +1,390 @@
+/* Reset & Global layout */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+}
+
+body {
+  background-color: #000000;
+  color: #e7e9ea;
+}
+
+.auth-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+  background-color: #000;
+}
+
+/* Left Branding Side */
+.auth-brand-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #000;
+}
+
+.brand-logo-container {
+  color: #e7e9ea;
+}
+
+.x-logo-large {
+  width: 350px;
+  height: 350px;
+  fill: currentColor;
+}
+
+/* Right Form Side */
+.auth-form-section {
+  flex: 1;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 40px;
+}
+
+.auth-form-wrapper {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  height: 90vh;
+}
+
+.x-logo-small {
+  width: 40px;
+  height: 40px;
+  fill: #e7e9ea;
+  margin-bottom: 36px;
+  display: none; /* Shown on mobile via media query */
+}
+
+.auth-title {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 32px;
+  letter-spacing: -1.2px;
+}
+
+.auth-subtitle {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+/* Form Elements */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.error {
+  color: rgb(255, 50, 50);
+  font-size: 1rem;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px;
+  background-color: #000;
+  border: 1px solid #333639;
+  border-radius: 4px;
+  color: #e7e9ea;
+  font-size: 17px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+  border-color: #1d9bf0;
+}
+
+.auth-submit-btn {
+  background-color: #eff3f4;
+  color: #0f1419;
+  border: none;
+  border-radius: 9999px;
+  padding: 14px 0;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 4px;
+}
+
+.auth-submit-btn:hover {
+  background-color: #d7dbdc;
+}
+
+/* Switching Prompt */
+.auth-switch-prompt {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-switch-prompt p {
+  font-size: 17px;
+  font-weight: 400;
+  color: #71767b;
+}
+
+.auth-switch-btn {
+  background-color: transparent;
+  color: #1d9bf0;
+  border: 1px solid #536471;
+  border-radius: 9999px;
+  padding: 14px 0;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.2s;
+}
+
+.auth-switch-btn:hover {
+  background-color: rgba(29, 155, 240, 0.1);
+}
+
+/* Base Container */
+.home-container {
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: #000;
+  color: #e7e9ea;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  border-left: 1px solid #2f3336;
+  border-right: 1px solid #2f3336;
+  min-height: 100vh;
+}
+
+/* Header Elements */
+.home-header {
+  position: sticky;
+  top: 0;
+  background-color: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #2f3336;
+  z-index: 10;
+}
+
+.header-title {
+  font-size: 20px;
+  font-weight: 700;
+  padding: 16px;
+  margin: 0;
+}
+
+.header-tabs {
+  display: flex;
+  width: 100%;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 16px 0;
+  color: #71767b;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.tab:hover {
+  background-color: rgba(231, 233, 234, 0.1);
+}
+
+.tab.active {
+  color: #e7e9ea;
+  font-weight: 700;
+  position: relative;
+}
+
+.tab.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 4px;
+  background-color: #1d9bf0;
+  border-radius: 9999px;
+}
+
+/* Compose Box */
+.compose-section {
+  display: flex;
+  padding: 16px;
+  border-bottom: 1px solid #2f3336;
+  gap: 12px;
+}
+
+.compose-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.compose-input {
+  background: transparent;
+  border: none;
+  color: #e7e9ea;
+  font-size: 20px;
+  padding: 12px 0;
+  outline: none;
+  resize: none;
+}
+
+.compose-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.post-btn {
+  background-color: #1d9bf0;
+  color: #fff;
+  border: none;
+  border-radius: 9999px;
+  padding: 8px 16px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.post-btn:hover {
+  background-color: #1a8cd8;
+}
+
+/* Feed & Posts */
+.bark-post {
+  display: flex;
+  padding: 16px;
+  border-bottom: 1px solid #2f3336;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  gap: 12px;
+}
+
+.bark-post:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.avatar-placeholder {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #333639;
+  flex-shrink: 0;
+}
+
+.bark-content {
+  flex: 1;
+  overflow: hidden;
+}
+
+.bark-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 2px;
+  font-size: 15px;
+}
+
+.bark-name {
+  font-weight: 700;
+  color: #e7e9ea;
+}
+
+.bark-handle,
+.bark-dot,
+.bark-time {
+  color: #71767b;
+}
+
+.bark-text {
+  font-size: 15px;
+  line-height: 20px;
+  margin-bottom: 12px;
+  word-wrap: break-word;
+}
+
+/* Post Actions (Likes, Comments) */
+.bark-actions {
+  display: flex;
+  justify-content: space-between;
+  max-width: 425px;
+  color: #71767b;
+}
+
+.action-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.action-icon {
+  width: 18.75px;
+  height: 18.75px;
+  fill: currentColor;
+  padding: 8px;
+  border-radius: 50%;
+  box-sizing: content-box;
+  margin-left: -8px;
+  transition: 0.2s;
+}
+
+/* Hover colors specific to X */
+.comment-action:hover {
+  color: #1d9bf0;
+}
+.comment-action:hover .action-icon {
+  background-color: rgba(29, 155, 240, 0.1);
+}
+
+.like-action:hover {
+  color: #f91880;
+}
+.like-action:hover .action-icon {
+  background-color: rgba(249, 24, 128, 0.1);
+}
+
+/* Responsive layout adjustments for mobile screens */
+@media (max-width: 1000px) {
+  .auth-container {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .auth-brand-section {
+    display: none;
+  }
+
+  .x-logo-small {
+    display: block;
+  }
+
+  .auth-form-section {
+    padding: 0;
+    justify-content: center;
+  }
+
+  .auth-title {
+    font-size: 32px;
+    margin-bottom: 24px;
+  }
+}
