@@ -1,21 +1,26 @@
 import { useEffect, useState } from "react";
 import { viewPosts } from "../api/api";
 
-export default function Posts() {
+export default function Posts({ postRefresh }) {
   const [barks, setBarks] = useState([]);
 
   useEffect(() => {
-    posts();
-  }, []);
-
-  async function posts() {
-    const res = await viewPosts();
-    setBarks(res.data.data);
-    console.log(res.data.data);
-  }
+    async function fetchPosts() {
+      const res = await viewPosts();
+      setBarks(res.data.data);
+      console.log(res.data.data);
+    }
+    fetchPosts();
+  }, [postRefresh]);
 
   function formatDate(dateString) {
-    const options = { month: "short", day: "numeric" };
+    const options = {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    };
     return new Intl.DateTimeFormat("en-US", options).format(
       new Date(dateString),
     );
@@ -31,7 +36,7 @@ export default function Posts() {
               {/* User Info & Time */}
               <div className="bark-meta">
                 <span className="bark-name">{bark.name}</span>
-                <span className="bark-handle">{bark.handle}</span>
+                <span className="bark-handle">({bark.username})</span>
                 <span className="bark-dot">·</span>
                 <span className="bark-time">{formatDate(bark.created_at)}</span>
               </div>

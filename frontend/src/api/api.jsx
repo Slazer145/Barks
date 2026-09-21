@@ -4,14 +4,23 @@ const api = axios.create({
   baseURL: "http://localhost:3000",
 });
 
-export async function checkLogin(formData) {
+export function checkLogin(formData) {
   return api.post("/auth/login", formData);
 }
 
-export async function viewPosts() {
-  return api.get("/");
+export function viewPosts() {
+  return api.get("/bark");
 }
 
-export async function submitRegistration(formData) {
+export function getProfile({ username }) {
+  return api.get(`/users/${username}`);
+}
+
+export function createPost({ id, post }) {
+  console.log({ id, post });
+  return api.post("/bark", { id, post });
+}
+
+export function submitRegistration(formData) {
   return api.post("/auth/register", formData);
 }

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../App.css";
 import { checkLogin } from "../api/api.jsx";
@@ -19,9 +19,12 @@ export default function LoginPage() {
     e.preventDefault();
     try {
       const res = await checkLogin(formData);
-      console.log(res);
       setLoginPlaceholder(res.data.message);
-      navigate("/login");
+      localStorage.setItem("name", res.data.user.name);
+      localStorage.setItem("userId", res.data.user.id);
+      localStorage.setItem("userToken", res.data.token);
+      localStorage.setItem("username", res.data.user.username);
+      navigate("/");
     } catch (error) {
       console.error(error);
     }

@@ -11,7 +11,7 @@ app.use(express.json());
 
 const JWT_SECRET = process.env.JWT_SECRET || 'your_super_secret_jwt_key';
 
-app.get("/", async (req, res) => {
+app.get("/bark", async (req, res) => {
     try {
         const query = `SELECT barks.id, name, username, text, likes_count, barks.created_at, comments_count FROM barks
     INNER JOIN users ON barks.user_id = users.id`;
@@ -26,6 +26,35 @@ app.get("/", async (req, res) => {
         return res.status(500).json({ error: 'Internal server error.' });
     }
 });
+
+app.post("/bark", async (req, res) => {
+    try {
+        console.log(req.body)
+        const query = `INSERT INTO barks (user_id, text)
+        VALUES ($1, $2)`;
+        const data = await db.query(query, [req.body.id, req.body.post]);
+        return res.status(200).json({
+            message: "Bark posted",
+            post: data.rows[0]
+        })
+    } catch (error) {
+        console.error(error);
+        return res.status(403).json({ error: "Couldn't post" })
+    }
+});
+
+app.get("/users/:username", async (req, res) => {
+    try {
+        const user = await db.query(`SELECT * FROM users WHERE username = $1`, [req.params.username]);
+        return res.status(200).json({
+            message: "User fetched",
+            user: user.rows[0]
+        })
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({ error: 'Internal server error.' });
+    }
+})
 
 app.post("/auth/register", async (req, res) => {
     const { name, email, username, password } = req.body;
