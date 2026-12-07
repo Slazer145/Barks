@@ -21,6 +21,42 @@ async function createUsersTable() {
     }
 };
 
+async function createLikesTable() {
+    const queryText = `
+    CREATE TABLE IF NOT EXISTS likes (
+      id SERIAL PRIMARY KEY,
+      user_id INT REFERENCES users(id) ON DELETE CASCADE,
+      bark_id INT REFERENCES barks(id) ON DELETE CASCADE,
+      created_at TIMESTAMPTZ DEFAULT NOW());
+      `;
+
+    try {
+        await db.query(queryText);
+        console.log('Table "likes" created successfully.');
+    } catch (err) {
+        console.error('Error creating table:', err);
+    }
+}
+
+async function createCommentsTable() {
+    const queryText = `
+    CREATE TABLE IF NOT EXISTS comments (
+      id SERIAL PRIMARY KEY,
+      user_id INT REFERENCES users(id) ON DELETE CASCADE,
+      bark_id INT REFERENCES barks(id) ON DELETE CASCADE,
+      parent_comment_id TEXT DEFAULT NULL,
+      content TEXT,
+      created_at TIMESTAMPTZ DEFAULT NOW());
+      `;
+
+    try {
+        await db.query(queryText);
+        console.log('Table "comments" created successfully.');
+    } catch (err) {
+        console.error('Error creating table:', err);
+    }
+}
+
 async function createBarksTable() {
     const queryText = `
     CREATE TABLE IF NOT EXISTS barks (
@@ -42,4 +78,6 @@ async function createBarksTable() {
 }
 
 createUsersTable();
+createLikesTable();
+createCommentsTable();
 createBarksTable();

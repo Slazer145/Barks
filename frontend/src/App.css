@@ -211,6 +211,21 @@ body {
   background-color: #333639;
 }
 
+.nested-reply {
+  margin-left: 36px;
+  border-left: 2px solid #2f3336;
+  padding-left: 12px;
+}
+
+.nested-reply-form {
+  display: flex;
+  padding: 8px 16px 12px 48px;
+  background-color: #000;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid #2f3336;
+}
+
 .sign-out-btn {
   background-color: transparent;
   color: #eff3f4;
@@ -315,7 +330,6 @@ body {
   display: flex;
   padding: 16px;
   border-bottom: 1px solid #2f3336;
-  cursor: pointer;
   transition: background-color 0.2s;
   gap: 12px;
 }
@@ -343,6 +357,7 @@ body {
   gap: 4px;
   margin-bottom: 2px;
   font-size: 15px;
+  cursor: pointer;
 }
 
 .bark-name {
@@ -376,6 +391,7 @@ body {
   align-items: center;
   gap: 6px;
   font-size: 13px;
+  padding-left: 20px;
 }
 
 .action-icon {
@@ -387,6 +403,7 @@ body {
   box-sizing: content-box;
   margin-left: -8px;
   transition: 0.2s;
+  cursor: pointer;
 }
 
 /* Hover colors specific to X */
@@ -403,7 +420,17 @@ body {
 .like-action:hover .action-icon {
   background-color: rgba(249, 24, 128, 0.1);
 }
+.like-action.liked {
+  color: #f91880;
+}
 
+.like-action.liked .action-icon {
+  fill: #f91880;
+}
+
+.like-action.liked .action-icon path {
+  fill: #f91880;
+}
 /* Base Container */
 .profile-container {
   max-width: 600px;
@@ -579,129 +606,199 @@ body {
   border-bottom: 1px solid #2f3336;
 }
 
-.tab {
-  flex: 1;
-  text-align: center;
-  padding: 16px 0;
-  color: #71767b;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.tab:hover {
-  background-color: rgba(231, 233, 234, 0.1);
-}
-
-.tab.active {
-  color: #e7e9ea;
-  font-weight: 700;
-  position: relative;
-}
-
-.tab.active::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 56px;
-  height: 4px;
-  background-color: #1d9bf0;
-  border-radius: 9999px;
-}
-
 /* Feed & Posts (Reusing styles from Home) */
-.bark-post {
+.feed-section {
+  width: 100%;
+}
+
+/* --- MODAL DIALOG STYLES --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(91, 112, 131, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: #000;
+  border: 1px solid #2f3336;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  color: #e7e9ea;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #2f3336;
+  gap: 20px;
+}
+
+.close-modal-btn {
+  background: none;
+  border: none;
+  color: #e7e9ea;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0 8px;
+  border-radius: 50%;
+}
+.close-modal-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.modal-header h3 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.modal-original-post {
   display: flex;
   padding: 16px;
   border-bottom: 1px solid #2f3336;
-  cursor: pointer;
-  transition: background-color 0.2s;
+  gap: 12px;
+  background-color: rgba(255, 255, 255, 0.01);
+}
+
+.comments-list {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.no-comments {
+  text-align: center;
+  color: #71767b;
+  padding: 30px;
+}
+
+.comment-item {
+  display: flex;
+  padding: 12px 16px;
+  border-bottom: 1px solid #2f3336;
   gap: 12px;
 }
 
-.bark-post:hover {
-  background-color: rgba(255, 255, 255, 0.03);
-}
-
-.avatar-placeholder {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: #333639;
-  flex-shrink: 0;
-}
-
-.bark-content {
+.comment-body {
   flex: 1;
-  overflow: hidden;
 }
 
-.bark-meta {
+.comment-meta {
   display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-bottom: 2px;
-  font-size: 15px;
+  gap: 6px;
+  font-size: 14px;
+  margin-bottom: 4px;
 }
 
-.bark-name {
+.comment-author {
   font-weight: 700;
   color: #e7e9ea;
 }
 
-.bark-handle,
-.bark-dot,
-.bark-time {
+.comment-time {
   color: #71767b;
 }
 
-.bark-text {
-  font-size: 15px;
-  line-height: 20px;
-  margin-bottom: 12px;
-  word-wrap: break-word;
+.comment-text {
+  font-size: 14px;
+  color: #e7e9ea;
+  margin-bottom: 8px;
 }
 
-.bark-actions {
+.comment-actions {
   display: flex;
-  justify-content: space-between;
-  max-width: 425px;
+  gap: 12px;
+}
+
+.comment-actions button {
+  background: none;
+  border: none;
   color: #71767b;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
 }
 
-.action-group {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-}
-
-.action-icon {
-  width: 18.75px;
-  height: 18.75px;
-  fill: currentColor;
-  padding: 8px;
-  border-radius: 50%;
-  box-sizing: content-box;
-  margin-left: -8px;
-  transition: 0.2s;
-}
-
-.comment-action:hover {
+.comment-actions button:hover {
   color: #1d9bf0;
+  text-decoration: underline;
 }
-.comment-action:hover .action-icon {
-  background-color: rgba(29, 155, 240, 0.1);
-}
-.like-action:hover {
+
+.comment-actions .delete-btn:hover {
   color: #f91880;
 }
-.like-action:hover .action-icon {
-  background-color: rgba(249, 24, 128, 0.1);
+
+.edit-box {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
+.edit-input {
+  flex: 1;
+  background: #000;
+  border: 1px solid #1d9bf0;
+  border-radius: 4px;
+  color: #e7e9ea;
+  padding: 6px 10px;
+  font-size: 14px;
+  outline: none;
+}
+
+.save-btn {
+  background-color: #1d9bf0;
+  color: white;
+  border: none;
+  border-radius: 9999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.add-comment-form {
+  display: flex;
+  padding: 12px 16px;
+  border-top: 1px solid #2f3336;
+  background-color: #000;
+  gap: 12px;
+  align-items: center;
+}
+
+.comment-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #e7e9ea;
+  font-size: 15px;
+  outline: none;
+}
+
+.reply-btn {
+  background-color: #1d9bf0;
+  color: #fff;
+  border: none;
+  border-radius: 9999px;
+  padding: 6px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.reply-btn:hover {
+  background-color: #1a8cd8;
+}
 /* Responsive layout adjustments for mobile screens */
 @media (max-width: 1000px) {
   .auth-container {

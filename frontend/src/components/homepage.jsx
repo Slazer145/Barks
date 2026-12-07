@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import Posts from "./barks.jsx";
-import ProfilePage from "./profile.jsx";
 import { useNavigate } from "react-router-dom";
 import { createPost } from "../api/api.jsx";
 
@@ -8,7 +7,6 @@ export default function HomePage() {
   const navigate = useNavigate();
 
   const [bark, setBark] = useState("");
-  const [postRefresh, setPostRefresh] = useState(0);
   const userId = localStorage.getItem("userId");
   const username = localStorage.getItem("username");
 
@@ -32,7 +30,6 @@ export default function HomePage() {
         post: bark,
       });
       setBark("");
-      setPostRefresh(postRefresh++);
     } catch (error) {
       console.error(error);
     }
@@ -49,12 +46,14 @@ export default function HomePage() {
           <div className="header-user-menu">
             <span
               className="user-name"
+              style={{ cursor: "pointer" }}
               onClick={() => navigate(`/profile/${username}`)}
             >
               {currentUser.name}
             </span>
             <div
               className="avatar-placeholder-small"
+              style={{ cursor: "pointer" }}
               onClick={() => navigate(`/profile/${username}`)}
             ></div>
             <button
@@ -97,7 +96,7 @@ export default function HomePage() {
       </div>
 
       <div className="feed-section">
-        <Posts postRefresh={postRefresh} />
+        <Posts />
       </div>
     </div>
   );

@@ -10,11 +10,7 @@ import HomePage from "./components/homepage.jsx";
 const appRouter = createBrowserRouter([
   {
     path: "/login",
-    element: (
-      <StrictMode>
-        <App />
-      </StrictMode>
-    ),
+    element: <App />,
   },
   { path: "/register", element: <RegistrationPage /> },
   { path: "/", element: <HomePage /> },
@@ -22,5 +18,7 @@ const appRouter = createBrowserRouter([
 ]);
 
 createRoot(document.getElementById("root")).render(
-  <RouterProvider router={appRouter} />,
+  <StrictMode>
+    <RouterProvider router={appRouter} />
+  </StrictMode>,
 );
